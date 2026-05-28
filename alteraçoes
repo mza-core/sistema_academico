@@ -1,0 +1,47 @@
+ALTERACOES E IMPLEMENTACOES DO SISTEMA
+
+1. Implementacoes ja existentes em relacao ao arquivo original
+
+- O sistema original em terminal foi expandido para uma aplicacao web em Flask.
+- Foram criadas telas para painel, alunos, professores, disciplinas e matriculas.
+- Foram adicionados formularios de cadastro e edicao.
+- Foi adicionada pesquisa de alunos por nome.
+- Foi adicionada persistencia em banco de dados MySQL.
+- Foi adicionado modo SQLite local como alternativa quando o MySQL nao estiver disponivel.
+- Foi criado o arquivo schema.sql para montar o banco.
+- Foram adicionadas validacoes de campos obrigatorios, carga horaria invalida e dados duplicados.
+- Foi adicionada remocao logica de matriculas.
+- Foram adicionados relatorios em JSON e PDF.
+- Foram criados README.md e documentacao.txt com instrucoes e roteiro de homologacao.
+
+2. Implementacoes feitas nesta alteracao
+
+- Adicionada remocao logica de alunos, professores e disciplinas.
+- Alunos, professores e disciplinas agora possuem os campos ativo e removido_em no banco.
+- As telas principais mostram apenas registros ativos.
+- Os relatorios JSON e PDF continuam mostrando registros removidos com status e data de remocao.
+- Ao remover um aluno, suas matriculas ativas tambem sao marcadas como removidas.
+- Ao remover uma disciplina, suas matriculas ativas tambem sao marcadas como removidas.
+- Ao remover um professor, as disciplinas vinculadas ficam sem professor ativo.
+- O schema.sql foi atualizado com os campos de remocao logica.
+- O db.py foi atualizado para migrar automaticamente o SQLite local e ajudar bancos MySQL ja existentes.
+- Foi adicionada a variavel DB_ENGINE=sqlite para forcar SQLite em testes e demonstracoes.
+- Foi adicionada a funcao execute_many para executar atualizacoes relacionadas na mesma transacao.
+- As classes originais de orientacao a objetos foram ajustadas para desfazer vinculos com consistencia.
+- A classe Disciplina agora remove o vinculo com o professor anterior ao trocar de professor.
+- A classe Disciplina agora possui remover_aluno.
+- As classes Aluno e Professor agora possuem remover_disciplina.
+- A classe SistemaAcademico agora possui remover_aluno, remover_professor e remover_disciplina.
+- Foram adicionados testes automatizados em tests/test_app.py.
+- O .gitignore foi atualizado para ignorar arquivos .log gerados pelo servidor.
+- README.md, documentacao.txt, respostas_quest.txt e respostas_quest2.txt foram atualizados para refletir as mudancas.
+
+3. Melhorias que ainda podem ser feitas futuramente
+
+- Criar autenticacao de usuarios.
+- Criar permissoes por perfil, como secretaria, professor e administrador.
+- Criar migrations formais de banco de dados.
+- Adicionar confirmacao visual antes de remover registros.
+- Adicionar filtros e pesquisas tambem para professores, disciplinas e matriculas.
+- Publicar o sistema em ambiente de nuvem.
+- Configurar HTTPS, dominio proprio, backups e monitoramento.

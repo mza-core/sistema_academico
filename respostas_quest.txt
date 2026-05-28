@@ -1,0 +1,60 @@
+1. O objetivo do sistema esta claro para os usuarios finais, como secretaria, professores e alunos?
+R= Sim. O objetivo do sistema e gerenciar o cadastro de alunos, professores e disciplinas, controlar matriculas e gerar relatorios, o que e util para secretaria, professores e alunos.
+
+2. As funcionalidades obrigatorias estao presentes: cadastro de alunos, professores, disciplinas, matriculas, pesquisa e relatorios?
+R= Sim. O sistema implementa cadastro, edicao e remocao logica de alunos, professores e disciplinas, matricula de alunos em disciplinas, pesquisa de alunos e geracao de relatorios em JSON e PDF.
+
+3. Todos os campos obrigatorios dos formularios estao validados corretamente antes de salvar no banco?
+R= Sim. O sistema valida os campos obrigatorios tanto no formulario HTML com "required" quanto no servidor em app.py, onde campos vazios geram erros antes de salvar no banco.
+
+4. O sistema impede cadastros duplicados de CPF, matricula de aluno, registro de professor e codigo de disciplina?
+R= Sim. O projeto usa restricoes de unicidade no banco para CPF e matricula de aluno, CPF e registro de professor, e codigo de disciplina.
+Alem disso, o codigo em app.py captura erros de integridade e mostra avisos como "Ja existe aluno com este CPF ou matricula." ou "Ja existe disciplina com este codigo."
+
+5. A pesquisa de alunos por nome funciona com nomes completos, partes do nome e diferencas entre letras maiusculas e minusculas?
+R= Sim. A pesquisa usa `LIKE` com `LOWER()` no nome, entao aceita nomes completos ou parciais e ignora diferencas entre maiusculas e minusculas.
+
+6. O fluxo de matricula impede que o mesmo aluno seja matriculado duas vezes na mesma disciplina?
+R= Sim. O sistema verifica se ja existe uma matricula ativa para o mesmo aluno e disciplina e mostra aviso caso o aluno ja esteja matriculado.
+
+7. A remocao de matriculas funciona conforme esperado, mantendo o historico no banco quando necessario?
+R= Sim. A remocao marca a matricula como inativa (`ativo = 0`) e grava um timestamp de remocao, mantendo o registro no banco para historico. Alem disso, alunos, professores e disciplinas tambem possuem remocao logica: eles saem das telas principais, mas continuam nos relatorios com status removido.
+
+8. O metodo remover_dados em Aluno.py remove o aluno das disciplinas e zera os dados pessoais de forma consistente?
+R= Sim. O metodo remove o aluno de todas as disciplinas nas quais ele esta listado e zera nome, CPF, matricula, curso, alem de limpar a lista de disciplinas.
+
+9. As telas de cadastro, edicao, listagem e pesquisa apresentam mensagens claras de sucesso, erro ou alerta?
+R= Sim. O aplicativo usa `flash` para mostrar mensagens de sucesso, aviso e erro em diversas acoes como cadastro, edicao, matricula e exclusao.
+
+10. O layout da interface se adapta a telas menores, como notebook, tablet e celular?
+R= Sim. O layout possui recursos responsivos no arquivo static/styles.css, como largura adaptavel da pagina, menus e formularios com quebra de linha, tabelas com rolagem horizontal e uma regra @media para telas menores que organiza a topbar, os titulos, os cards de estatisticas e os formularios em uma unica coluna.
+
+11. Os relatorios em JSON e PDF mostram todos os dados necessarios para a conferencia academica?
+R= Sim. Os relatorios em JSON e PDF apresentam os dados principais para conferencia academica, incluindo alunos, professores, disciplinas, matriculas, status dos cadastros e das matriculas, datas de criacao, data de remocao quando houver e o banco utilizado. O JSON mantem os dados estruturados e o PDF mostra as mesmas informacoes em formato de leitura.
+
+12. O banco MySQL pode ser criado corretamente a partir do arquivo schema.sql em um ambiente novo?
+R= Sim. O arquivo schema.sql cria o banco sistema_academico, define as tabelas de alunos, professores, disciplinas e matriculas, configura chaves primarias, chaves estrangeiras, restricoes de unicidade e campos de remocao logica (`ativo` e `removido_em`), alem de inserir dados iniciais com INSERT IGNORE. Assim, em um ambiente novo com MySQL configurado, o banco pode ser criado executando esse arquivo.
+
+13. O modo SQLite local funciona corretamente quando o MySQL nao esta disponivel?
+R= Sim. O arquivo db.py tenta conectar primeiro ao MySQL e, se a conexao falhar e a variavel MYSQL_REQUIRED nao estiver ativada, o sistema usa automaticamente o SQLite local no arquivo sistema_academico.sqlite3. Tambem e possivel forcar esse modo com DB_ENGINE=sqlite. Nesse modo, o proprio codigo cria as tabelas necessarias, ativa as chaves estrangeiras e insere os dados iniciais, permitindo que o sistema funcione mesmo sem MySQL.
+
+14. As instrucoes do README e da documentacao permitem que outra pessoa instale e execute o projeto sem ajuda do professor?
+R= Sim. O README.md explica como criar o banco com schema.sql, instalar as dependencias com requirements.txt, configurar as variaveis de ambiente, executar a interface com python3 app.py e acessar o sistema pelo navegador. A documentacao tambem descreve os arquivos do projeto, o uso de MySQL ou SQLite local e os passos de validacao, permitindo que outra pessoa instale e execute o projeto sem ajuda do professor.
+
+15. Existem testes manuais documentados para cadastro, edicao, pesquisa, matricula, remocao e relatorios?
+R= Sim. O README.md possui um roteiro de homologacao com testes manuais para cadastro de alunos, professores e disciplinas, validacao de formularios, pesquisa de alunos, matricula, tentativa de matricula duplicada, edicao, remocao logica de cadastros e matriculas e download dos relatorios JSON e PDF. Tambem existe a pasta tests com testes automatizados basicos executados por `python -m unittest discover`.
+
+16. O sistema foi testado com dados validos, dados incompletos, dados duplicados e dados incorretos?
+R= Sim. O roteiro de homologacao orienta testar cadastros com dados validos, formularios vazios ou incompletos, CPFs, matriculas, registros e codigos duplicados, alem de valores incorretos como carga horaria invalida. O sistema tambem possui validacoes no app.py e nos formularios HTML para impedir esses casos e mostrar mensagens de erro ou alerta.
+
+17. As mensagens, nomes de campos e textos das telas estao padronizados em portugues e sem ambiguidades?
+R= Sim. As telas usam nomes de campos claros em portugues, como Nome, CPF, Matricula, Curso, Registro, Area, Codigo e Carga horaria. As mensagens do sistema tambem seguem um padrao compreensivel, informando sucesso, erro ou alerta, como cadastro realizado, item nao encontrado, campo obrigatorio, valor invalido ou dado duplicado.
+
+18. O projeto esta protegido contra usos inadequados basicos, como envio de formularios vazios ou valores invalidos?
+R= Sim. O projeto possui protecoes basicas contra usos inadequados, pois os formularios HTML usam campos obrigatorios e o app.py valida campos vazios, IDs invalidos, registros inativos, carga horaria nao numerica ou menor ou igual a zero e dados duplicados. Quando algum problema acontece, o sistema nao salva as informacoes incorretas e mostra mensagens de erro ou alerta para o usuario.
+
+19. O sistema possui configuracoes adequadas para uso fora do ambiente de desenvolvimento, como chave secreta e modo debug desativado?
+R= Sim. O app.py permite configurar a chave secreta pela variavel de ambiente FLASK_SECRET_KEY e o modo debug fica desativado por padrao, sendo ativado apenas quando FLASK_DEBUG for definido. O README.md tambem orienta configurar uma chave secreta segura para uso fora do ambiente de desenvolvimento.
+
+20. A equipe definiu quem ira aprovar a homologacao final e quais criterios precisam estar atendidos para liberar o uso do sistema?
+R= Sim. A homologacao final deve ser aprovada pela equipe responsavel pelo projeto, com validacao do professor, usando este checklist como criterio. Para liberar o sistema, devem estar funcionando os cadastros, edicoes, pesquisas, matriculas, remocoes logicas, relatorios com historico, conexao com banco, modo SQLite local, testes automatizados basicos, validacoes de dados, mensagens ao usuario, documentacao e configuracoes basicas para uso fora do ambiente de desenvolvimento.
